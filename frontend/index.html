@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Authentication System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="tabs">
+            <button class="tab active" data-tab="login">Kirish</button>
+            <button class="tab" data-tab="register">Ro'yxatdan o'tish</button>
+        </div>
+
+        <div class="form-container">
+            <form id="loginForm" class="form">
+                <h2 class="form-title">Tizimga kirish</h2>
+                <div class="form-group">
+                    <label for="loginUsername">Username</label>
+                    <input type="text" id="loginUsername" placeholder="Username ni kiriting" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Parol</label>
+                    <input type="password" id="loginPassword" placeholder="Parolni kiriting" required>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <span class="btn-text">Kirish</span>
+                    <span class="btn-loader hidden">⏳</span>
+                </button>
+            </form>
+
+            <form id="registerForm" class="form hidden">
+                <h2 class="form-title">Ro'yxatdan o'tish</h2>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" placeholder="Email manzilingiz" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerUsername">Username</label>
+                    <input type="text" id="registerUsername" placeholder="Username tanlang" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Parol</label>
+                    <input type="password" id="registerPassword" placeholder="Kuchli parol yarating" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerConfirmPassword">Parolni tasdiqlang</label>
+                    <input type="password" id="registerConfirmPassword" placeholder="Parolni qayta kiriting" required>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <span class="btn-text">Ro'yxatdan o'tish</span>
+                    <span class="btn-loader hidden">⏳</span>
+                </button>
+            </form>
+
+            <div id="userDashboard" class="user-dashboard hidden">
+                <div class="dashboard-header">
+                    <div class="user-avatar">👤</div>
+                    <h2 class="dashboard-title">Xush kelibsiz!</h2>
+                </div>
+
+                <div class="user-info-card">
+                    <div class="info-item">
+                        <span class="info-label">Username:</span>
+                        <span class="info-value" id="displayUsername">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Email:</span>
+                        <span class="info-value" id="displayEmail">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Ro'yxatdan o'tgan:</span>
+                        <span class="info-value" id="displayCreatedAt">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Status:</span>
+                        <span class="info-value status-active">✓ Faol</span>
+                    </div>
+                </div>
+
+                <button onclick="authManager.logout()" class="btn btn-secondary">
+                    Tizimdan chiqish
+                </button>
+            </div>
+
+            <div id="messageAlert" class="alert hidden">
+                <span class="alert-icon"></span>
+                <span class="alert-text"></span>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
